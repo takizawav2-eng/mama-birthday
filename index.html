@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+  <meta name="theme-color" content="#fff1f5">
+  <meta name="description" content="Нежный подарок для любимой мамы Эли — от Миши, с огромной любовью.">
+  <title>Дорогая Эля ♡ С днём рождения!</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E">
+
+  <!-- музыка грузится заранее, чтобы стартовала мгновенно -->
+  <link rel="preload" as="audio" href="assets/music/gentle-lullaby.mp3" type="audio/mpeg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="birthday-body" data-stage="intro">
+  <!-- фоновое сияние -->
+  <div class="bg-decor" aria-hidden="true">
+    <span class="aurora aurora-1"></span>
+    <span class="aurora aurora-2"></span>
+    <span class="aurora aurora-3"></span>
+  </div>
+
+  <!-- праздничные частицы -->
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+  <!-- след из сердечек при касании -->
+  <div id="touch-layer" class="touch-layer" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="glass-pill top-mark">
+        <span class="mark-flower" aria-hidden="true">✿</span>
+        от Миши
+      </div>
+
+      <div class="progress" id="progress" role="status" aria-label="Этап 1 из 5: начало">
+        <span class="progress-heart is-on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+        <span class="progress-heart is-on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+        <span class="progress-heart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+        <span class="progress-heart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+        <span class="progress-heart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+      </div>
+
+      <button type="button" class="glass-pill music-btn" id="music-toggle" aria-pressed="false" aria-label="Включить музыку">
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span id="music-label">тишина</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <!-- ================= 1. НАЧАЛО ================= -->
+    <section class="stage stage--intro is-active" id="stage-intro" data-stage="intro" aria-labelledby="heroTitle">
+      <span class="deco-flower deco-1" aria-hidden="true">❀</span>
+      <span class="deco-flower deco-2" aria-hidden="true">✿</span>
+      <span class="deco-flower deco-3" aria-hidden="true">✿</span>
+      <span class="deco-flower deco-4" aria-hidden="true">❀</span>
+
+      <div class="stage-inner safe-center">
+        <p class="eyebrow-line rise" style="--d:.20s">
+          <span class="line"></span>
+          <span class="eyebrow">особенный день</span>
+          <span class="line"></span>
+        </p>
+
+        <p class="intro-lead rise" style="--d:.34s">Я приготовил для тебя кое-что особенное</p>
+
+        <h1 class="hero-title rise" id="heroTitle" style="--d:.48s">
+          <span class="hero-line">Дорогая</span>
+          <span class="hero-line hero-line--accent text-shimmer">Мама!</span>
+        </h1>
+
+        <p class="intro-text rise" style="--d:.62s">
+          Маленький подарок для самой любимой мамы — в нём очень много любви.
+        </p>
+
+        <div class="gift-wrap rise" style="--d:.76s">
+          <button class="gift" id="gift-intro" type="button" data-state="idle" aria-label="Открыть подарок">
+            <span class="gift-glow" aria-hidden="true"></span>
+            <span class="gift-lid" aria-hidden="true">
+              <span class="gift-bow"><i class="bow-left"></i><i class="bow-right"></i><i class="bow-knot"></i></span>
+              <span class="gift-lid-ribbon"></span>
+              <span class="gift-lid-face"></span>
+            </span>
+            <span class="gift-body" aria-hidden="true">
+              <span class="gift-body-face"></span>
+              <span class="gift-body-ribbon"></span>
+              <span class="gift-beat">♡</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="intro-cta rise" style="--d:.90s">
+          <button class="btn-primary" id="open-gift" type="button">
+            <span class="btn-shine" aria-hidden="true"></span>
+            <span class="btn-label">Открыть подарок</span>
+            <span class="btn-heart" aria-hidden="true">♡</span>
+          </button>
+          <p class="cta-note" id="intro-note">нажми на коробочку — и всё начнётся ✨</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. ПИСЬМО ================= -->
+    <section class="stage stage--letter" id="stage-letter" data-stage="letter" aria-labelledby="letterTitle" hidden>
+      <div class="stage-inner safe-center">
+        <div class="envelope-view" id="envelope-view">
+          <p class="kicker">для тебя есть письмо</p>
+
+          <button class="envelope" id="envelope" type="button" data-state="closed" aria-label="Открыть конверт">
+            <span class="env-back" aria-hidden="true"></span>
+
+            <span class="env-note" aria-hidden="true">
+              <span class="env-note-heart">♡</span>
+              <span class="font-hand">для любимой мамы</span>
+            </span>
+
+            <span class="env-pocket" aria-hidden="true"></span>
+            <span class="env-pocket-border" aria-hidden="true"></span>
+
+            <span class="env-flap" aria-hidden="true"><span class="env-flap-face"></span></span>
+
+            <span class="env-seal" aria-hidden="true">
+              <span class="env-seal-face"></span>
+              <span class="env-seal-inner"></span>
+              <span class="env-seal-heart">♡</span>
+            </span>
+          </button>
+
+          <p class="envelope-hint" id="envelope-hint">нажми на печать, чтобы открыть ✉️</p>
+        </div>
+
+        <div class="letter-view" id="letter-view" hidden>
+          <article class="letter-card">
+            <span class="ring ring-tr" aria-hidden="true"></span>
+            <span class="ring ring-bl" aria-hidden="true"></span>
+
+            <div class="letter-badge letter-anim" style="--d:.20s" aria-hidden="true">♡</div>
+
+            <h2 class="letter-title letter-anim" id="letterTitle" style="--d:.34s">
+              С днём рождения,<br>
+              <em class="text-shimmer-inline">дорогая Эля!</em>
+            </h2>
+
+            <div class="letter-divider letter-anim" style="--d:.48s" aria-hidden="true">
+              <span></span><b>✦</b><span></span>
+            </div>
+
+            <div class="letter-copy">
+              <p class="letter-anim" style="--d:.62s">Мамочка, я хочу сказать тебе огромное спасибо за всё, что ты для меня делаешь.</p>
+              <p class="letter-anim" style="--d:.92s">Спасибо, что поддерживаешь мои интересы, радуешься моим увлечениям и всегда веришь в меня. За то, что стараешься сделать для меня всё самое лучшее, заботишься обо мне и всегда находишь время меня выслушать.</p>
+              <p class="letter-anim" style="--d:1.22s">Я замечаю, сколько любви, сил и заботы ты вкладываешь в меня. И хочу, чтобы ты знала: для меня это очень важно. Я правда это ценю.</p>
+              <p class="letter-anim" style="--d:1.52s">Желаю тебе побольше поводов смеяться, радоваться, мечтать и заниматься тем, что делает тебя счастливой. Пусть в твоей жизни будет много приятных неожиданностей, тёплых дней и исполнения желаний.</p>
+            </div>
+
+            <p class="letter-love font-hand letter-anim" style="--d:1.86s">
+              Я очень сильно тебя люблю! <span aria-hidden="true">♡</span>
+            </p>
+            <p class="letter-sign letter-anim" style="--d:2.02s">— с любовью, твой сыночек</p>
+          </article>
+
+          <div class="stage-actions letter-anim" style="--d:2.16s">
+            <button class="btn-secondary" type="button" data-next="memories">
+              Дальше
+              <span class="arrow" aria-hidden="true">↓</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. ВОСПОМИНАНИЯ ================= -->
+    <section class="stage stage--memories" id="stage-memories" data-stage="memories" aria-labelledby="memoriesTitle" hidden>
+      <div class="stage-inner safe-center">
+        <div class="stage-head reveal">
+          <p class="kicker">наши маленькие истории</p>
+          <h2 id="memoriesTitle">
+            Самое ценное —<br>
+            <em class="text-shimmer-inline">время вместе</em>
+          </h2>
+          <p class="stage-lead">
+            Наши прогулки, поездки за город, разговоры и смех. Из таких простых моментов и
+            складываются воспоминания, которые хочется хранить.
+          </p>
+        </div>
+
+        <div class="polaroids">
+          <div class="polaroid-slot reveal" style="--rot:-3.2deg;--offset:0px;--w:94%">
+            <button class="polaroid" type="button"
+                    data-src="assets/photos/photo1.jpg"
+                    data-caption="Наши счастливые моменты"
+                    aria-label="Рассмотреть фото: Наши счастливые моменты">
+              <span class="tape" aria-hidden="true"></span>
+              <span class="polaroid-img">
+                <img src="assets/photos/photo1.jpg" alt="Фотография ваших совместных счастливых моментов" width="1152" height="864" draggable="false">
+              </span>
+              <span class="polaroid-caption font-hand">Наши счастливые моменты</span>
+              <span class="polaroid-sparkle" aria-hidden="true">✧</span>
+            </button>
+          </div>
+
+          <div class="polaroid-slot reveal" style="--rot:2.4deg;--offset:14px;--w:86%">
+            <button class="polaroid" type="button"
+                    data-src="assets/photos/photo2.jpg"
+                    data-caption="Маленькие приключения"
+                    aria-label="Рассмотреть фото: Маленькие приключения">
+              <span class="tape" aria-hidden="true"></span>
+              <span class="polaroid-img">
+                <img src="assets/photos/photo2.jpg" alt="Фотография совместной прогулки или приключения" width="1152" height="864" draggable="false">
+              </span>
+              <span class="polaroid-caption font-hand">Маленькие приключения</span>
+              <span class="polaroid-sparkle" aria-hidden="true">✧</span>
+            </button>
+          </div>
+
+          <div class="polaroid-slot reveal" style="--rot:-1.6deg;--offset:4px;--w:94%">
+            <button class="polaroid" type="button"
+                    data-src="assets/photos/photo3.jpg"
+                    data-caption="И весело проведенное время"
+                    aria-label="Рассмотреть фото: И весело проведенное время">
+              <span class="tape" aria-hidden="true"></span>
+              <span class="polaroid-img">
+                <img src="assets/photos/photo3.jpg" alt="Фотография семейного воспоминания" width="1152" height="864" draggable="false">
+              </span>
+              <span class="polaroid-caption font-hand">И весело проведенное время</span>
+              <span class="polaroid-sparkle" aria-hidden="true">✧</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="hint reveal">нажми на фотографию, чтобы рассмотреть ♡</p>
+
+        <div class="stage-actions reveal" style="--d:.4s">
+          <button class="btn-secondary" type="button" data-next="reasons">
+            Дальше
+            <span class="arrow" aria-hidden="true">↓</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. ПРИЧИНЫ ================= -->
+    <section class="stage stage--reasons" id="stage-reasons" data-stage="reasons" aria-labelledby="reasonsTitle" hidden>
+      <div class="stage-inner safe-center">
+        <div class="stage-head reveal">
+          <p class="kicker">это только часть</p>
+          <h2 id="reasonsTitle">
+            За что я тебя<br>
+            <em class="text-shimmer-inline">люблю</em>
+          </h2>
+          <p class="stage-lead">Нажимай на карточки — в каждой спрятано кое-что важное.</p>
+        </div>
+
+        <div class="reasons" id="reasons">
+          <button class="reason reveal" type="button" aria-pressed="false" aria-label="За поддержку. Нажми, чтобы перевести карточку">
+            <span class="reason-inner">
+              <span class="reason-face">
+                <span class="reason-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/>
+                    <path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95"/>
+                    <path d="m2 15 6 6"/>
+                    <path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91"/>
+                  </svg>
+                </span>
+                <strong>За поддержку</strong>
+                <span class="reason-plus" aria-hidden="true">+</span>
+                <span class="reason-tap" aria-hidden="true">нажми</span>
+              </span>
+              <span class="reason-back">
+                <span>Ты веришь в меня и поддерживаешь мои идеи — даже самые смелые.</span>
+                <svg class="reason-back-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 8.1c-.75-1.05-1.7-1.65-2.85-1.65a3 3 0 0 0 0 6c.95 0 1.63-.42 2.85-1.6 1.22 1.18 1.9 1.6 2.85 1.6a3 3 0 0 0 0-6C13.7 6.45 12.75 7.05 12 8.1Z"/></svg>
+              </span>
+            </span>
+          </button>
+
+          <button class="reason reveal" type="button" aria-pressed="false" aria-label="За заботу. Нажми, чтобы перевести карточку">
+            <span class="reason-inner">
+              <span class="reason-face">
+                <span class="reason-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5"/>
+                    <path d="M12 7.5V9"/>
+                    <path d="M7.5 12H9"/>
+                    <path d="M16.5 12H15"/>
+                    <path d="M12 16.5V15"/>
+                  </svg>
+                </span>
+                <strong>За заботу</strong>
+                <span class="reason-plus" aria-hidden="true">+</span>
+                <span class="reason-tap" aria-hidden="true">нажми</span>
+              </span>
+              <span class="reason-back">
+                <span>Ты всегда стараешься сделать для меня самое лучшее.</span>
+                <svg class="reason-back-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 8.1c-.75-1.05-1.7-1.65-2.85-1.65a3 3 0 0 0 0 6c.95 0 1.63-.42 2.85-1.6 1.22 1.18 1.9 1.6 2.85 1.6a3 3 0 0 0 0-6C13.7 6.45 12.75 7.05 12 8.1Z"/></svg>
+              </span>
+            </span>
+          </button>
+
+          <button class="reason reveal" type="button" aria-pressed="false" aria-label="За доброту. Нажми, чтобы перевести карточку">
+            <span class="reason-inner">
+              <span class="reason-face">
+                <span class="reason-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2.6v2.1M12 19.3v2.1M4.35 4.35l1.5 1.5M18.15 18.15l1.5 1.5M2.6 12h2.1M19.3 12h2.1M4.35 19.65l1.5-1.5M18.15 5.85l1.5-1.5"/>
+                  </svg>
+                </span>
+                <strong>За доброту</strong>
+                <span class="reason-plus" aria-hidden="true">+</span>
+                <span class="reason-tap" aria-hidden="true">нажми</span>
+              </span>
+              <span class="reason-back">
+                <span>Рядом с тобой я чувствую, что меня всегда выслушают и поймут.</span>
+                <svg class="reason-back-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 8.1c-.75-1.05-1.7-1.65-2.85-1.65a3 3 0 0 0 0 6c.95 0 1.63-.42 2.85-1.6 1.22 1.18 1.9 1.6 2.85 1.6a3 3 0 0 0 0-6C13.7 6.45 12.75 7.05 12 8.1Z"/></svg>
+              </span>
+            </span>
+          </button>
+
+          <button class="reason reveal" type="button" aria-pressed="false" aria-label="За твой смех. Нажми, чтобы перевести карточку">
+            <span class="reason-inner">
+              <span class="reason-face">
+                <span class="reason-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9.1"/>
+                    <path d="M8 13.6c.95 1.6 2.3 2.4 4 2.4s3.05-.8 4-2.4"/>
+                    <path d="M9 9.4h.01M15 9.4h.01"/>
+                  </svg>
+                </span>
+                <strong>За твой смех</strong>
+                <span class="reason-plus" aria-hidden="true">+</span>
+                <span class="reason-tap" aria-hidden="true">нажми</span>
+              </span>
+              <span class="reason-back">
+                <span>С тобой можно смеяться, шутить и радоваться каждой мелочи.</span>
+                <svg class="reason-back-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 8.1c-.75-1.05-1.7-1.65-2.85-1.65a3 3 0 0 0 0 6c.95 0 1.63-.42 2.85-1.6 1.22 1.18 1.9 1.6 2.85 1.6a3 3 0 0 0 0-6C13.7 6.45 12.75 7.05 12 8.1Z"/></svg>
+              </span>
+            </span>
+          </button>
+
+          <button class="reason reveal" type="button" aria-pressed="false" aria-label="За волшебство. Нажми, чтобы перевести карточку">
+            <span class="reason-inner">
+              <span class="reason-face">
+                <span class="reason-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11.5 3.4 13 8l4.6 1.5-4.6 1.6-1.5 4.6-1.5-4.6L5.4 9.5 10 8l1.5-4.6Z"/>
+                    <path d="m18.4 14.6.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9.9-2.3Z"/>
+                  </svg>
+                </span>
+                <strong>За волшебство</strong>
+                <span class="reason-plus" aria-hidden="true">+</span>
+                <span class="reason-tap" aria-hidden="true">нажми</span>
+              </span>
+              <span class="reason-back">
+                <span>Ты умеешь превращать самый обычный день в маленький праздник.</span>
+                <svg class="reason-back-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 8.1c-.75-1.05-1.7-1.65-2.85-1.65a3 3 0 0 0 0 6c.95 0 1.63-.42 2.85-1.6 1.22 1.18 1.9 1.6 2.85 1.6a3 3 0 0 0 0-6C13.7 6.45 12.75 7.05 12 8.1Z"/></svg>
+              </span>
+            </span>
+          </button>
+
+          <button class="reason reveal" type="button" aria-pressed="false" aria-label="За терпение. Нажми, чтобы перевести карточку">
+            <span class="reason-inner">
+              <span class="reason-face">
+                <span class="reason-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 12c-2-2.67-3.17-4-5.06-4a4 4 0 0 0 0 8c1.89 0 3.06-1.33 5.06-4 2-2.67 3.17-4 5.06-4a4 4 0 0 1 0 8c-1.89 0-3.06-1.33-5.06-4Z"/>
+                  </svg>
+                </span>
+                <strong>За терпение</strong>
+                <span class="reason-plus" aria-hidden="true">+</span>
+                <span class="reason-tap" aria-hidden="true">нажми</span>
+              </span>
+              <span class="reason-back">
+                <span>Ты рядом и в радости, и в трудную минуту. Всегда.</span>
+                <svg class="reason-back-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 8.1c-.75-1.05-1.7-1.65-2.85-1.65a3 3 0 0 0 0 6c.95 0 1.63-.42 2.85-1.6 1.22 1.18 1.9 1.6 2.85 1.6a3 3 0 0 0 0-6C13.7 6.45 12.75 7.05 12 8.1Z"/></svg>
+              </span>
+            </span>
+          </button>
+        </div>
+
+        <div class="reasons-status">
+          <p class="reasons-counter font-hand" id="reasons-counter">открыто 0 из 6</p>
+        </div>
+
+        <div class="stage-actions reveal" style="--d:.3s">
+          <button class="btn-primary" type="button" data-next="finale">
+            <span class="btn-shine" aria-hidden="true"></span>
+            <span class="btn-label">У меня есть ещё кое-что</span>
+            <span class="btn-heart" aria-hidden="true">♡</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. ФИНАЛ ================= -->
+    <section class="stage stage--finale" id="stage-finale" data-stage="finale" aria-labelledby="surpriseTitle" data-state="sealed" hidden>
+      <div class="stage-inner safe-center">
+        <div class="finale-sealed" id="finale-sealed">
+          <p class="kicker">и напоследок…</p>
+
+          <div class="finale-gift">
+            <button class="gift gift--lg" id="gift-finale" type="button" data-state="idle" aria-label="Открыть сюрприз">
+              <span class="gift-glow" aria-hidden="true"></span>
+              <span class="gift-lid" aria-hidden="true">
+                <span class="gift-bow"><i class="bow-left"></i><i class="bow-right"></i><i class="bow-knot"></i></span>
+                <span class="gift-lid-ribbon"></span>
+                <span class="gift-lid-face"></span>
+              </span>
+              <span class="gift-body" aria-hidden="true">
+                <span class="gift-body-face"></span>
+                <span class="gift-body-ribbon"></span>
+                <span class="gift-beat">♡</span>
+              </span>
+            </button>
+          </div>
+
+          <h2 id="surpriseTitle">
+            Самый главный<br>
+            <em class="text-shimmer-inline">подарок</em>
+          </h2>
+
+          <p class="stage-lead">
+            Это не вещь и не коробочка. Это всё, что я хочу тебе сказать.
+          </p>
+
+          <button class="btn-primary" id="reveal-btn" type="button">
+            <span class="btn-shine" aria-hidden="true"></span>
+            <span class="btn-label">Открыть сюрприз</span>
+            <span class="btn-heart" aria-hidden="true">♡</span>
+          </button>
+        </div>
+
+        <div class="finale-revealed" id="finale-revealed" hidden>
+          <div class="gold-banner">
+            <span class="text-shimmer-dark">С днём рождения, мама!</span>
+          </div>
+
+          <div class="finale-card">
+            <span class="ring ring-tr" aria-hidden="true"></span>
+            <span class="ring ring-bl" aria-hidden="true"></span>
+
+            <div class="finale-heart" aria-hidden="true"><span>❤️</span></div>
+
+            <h2 class="finale-greeting">Любимая мамочка,</h2>
+            <p class="finale-message">
+              спасибо, что ты у меня есть. Оставайся такой же доброй, весёлой, энергичной и
+              удивительной. Пусть впереди у нас будет ещё очень много прогулок, поездок, смешных
+              историй и счастливых дней вместе.
+            </p>
+
+            <p class="finale-love font-hand">Я тебя очень люблю! <span aria-hidden="true">♡</span></p>
+            <p class="finale-sign font-hand">твой сын</p>
+
+            <div class="finale-glyphs" aria-hidden="true">
+              <span>♡</span><span>❀</span><span>♡</span><span>✿</span><span>♡</span>
+            </div>
+          </div>
+
+          <button class="restart" id="restart" type="button">Посмотреть ещё раз ↺</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>сделано Мишей с огромной любовью</span>
+    <span class="footer-heart" aria-hidden="true">♡</span>
+  </footer>
+
+  <!-- лайтбокс для фото -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" hidden>
+    <figure class="lightbox-figure">
+      <span class="lightbox-spark" aria-hidden="true">✨</span>
+      <span class="lightbox-img"><img id="lightbox-img" src="" alt=""></span>
+      <figcaption class="font-hand" id="lightbox-caption"></figcaption>
+    </figure>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Закрыть">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <noscript>
+    <p class="noscript">Для этого маленького праздника нужен JavaScript — включи его, пожалуйста 💗</p>
+  </noscript>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
