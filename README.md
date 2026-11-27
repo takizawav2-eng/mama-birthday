@@ -4,6 +4,8 @@
 чистые HTML, CSS и ванильный JavaScript. Ни сборки, ни `npm install`, ни Node.js — достаточно
 открыть `index.html` (или залить папку на любой хостинг).
 
+**Живая версия:** https://takizawav2-eng.github.io/mama-birthday/
+
 ## Файлы
 
 | Файл | Что внутри |
